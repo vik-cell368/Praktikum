@@ -1,0 +1,155 @@
+body{
+    background-color: rgb(23, 23, 23)
+}
+.main{
+    color: white;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 700;
+    font-size: 5vw;
+    
+
+}
+
+.quellen{
+    color: rgb(141, 141, 141);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 700;
+    font-size: 3vw;
+
+}
+
+.top{
+    color: white;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 700;
+    font-size: 3vw;
+    position: absolute;
+    top:24vw
+
+}
+.first{
+    color: rgb(164, 120, 0);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 700;
+    font-size: 1vw;
+    position: absolute;
+    top: 17vw;
+
+}
+
+.second{
+    color: rgb(164, 120, 0);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 700;
+    font-size: 1vw;
+    position: absolute;
+    top: 18vw;
+
+
+}
+.third{
+    color: rgb(164, 120, 0);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 700;
+    font-size: 1vw;
+    position: absolute;
+    top: 19vw;
+
+
+}
+
+.last{
+    color: rgb(164, 120, 0);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 700;
+    font-size: 1vw;
+    position: absolute;
+    top: 20vw;
+}
+
+.museum{
+    text-decoration: none;
+    display: inline-flex;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top:35vw;
+    height: 15vw;
+    width: 48vw;
+    color: rgb(39, 39, 39);
+    border: none;
+    margin: 1vw;
+    font-size: 3vw;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 700;
+    background-color: rgb(88, 70, 0);
+    border-radius: 1vw;
+}
+
+.lernen{
+    text-decoration: none;
+    display: inline-flex;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top:35vw;
+    right: 0vw;
+    height: 15vw;
+    width: 48vw;
+    color: rgb(39, 39, 39);
+    border: none;
+    margin: 1vw;
+    font-size: 3vw;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 700;
+    background-color: rgb(41, 88, 0);
+    border-radius: 1vw;
+}
+
+.buch{
+    text-decoration: none;
+    display: inline-flex;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top:51vw;
+    height: 15vw;
+    width: 96vw;
+    color: rgb(39, 39, 39);
+    border: none;
+    margin: 1vw;
+    font-size: 3vw;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 700;
+    background-color: rgb(88, 43, 0);
+    border-radius: 1vw;
+}
+
+.plan{
+    color: white;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 700;
+    font-size: 3vw;
+    position: absolute;
+    top:70vw;
+}
+.scroll{
+    width: 100vw;
+    top: 0vw;
+    height: 120vw;
+    overflow-y: scroll;
+    border: 1px solid #ccc;
+    border: 0;
+    position: absolute;
+    z-index: -1;
+}
+.stunde{
+    position: absolute;
+    top: 80vw;
+    width: 80vw;
+    left: 1vw;
+    border-radius: 4vw;
+}

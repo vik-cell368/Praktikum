@@ -1,0 +1,40 @@
+body{
+    background-color: rgb(23, 23, 23)
+}
+
+.muse{
+    color: rgb(203, 203, 203);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 700;
+    font-size: 5vw;
+
+}
+
+.mus{
+    margin: 1vw;
+    height: 62vw;
+    width: 45vw;
+    border-radius: 1vw;
+    position: absolute;
+    top: 11vw
+}
+.mus2{
+    top: 44vw;
+    right: 1vw;
+    margin: 1vw;
+    height: 31vw;
+    width: 50vw;
+    border-radius: 1vw;
+    position: absolute;
+    
+}
+.mus3{
+    margin: 1vw;
+    height: 32vw;
+    width: 50vw;
+    border-radius: 1vw;
+    position: absolute;
+    top: 11vw;
+    right: 1vw
+    
+}

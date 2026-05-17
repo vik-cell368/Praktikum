@@ -1,0 +1,59 @@
+body{
+    background-color: rgb(23, 23, 23)
+}
+.lehrne{
+    color: rgb(203, 203, 203);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 700;
+    font-size: 5vw;
+    right:1vw;
+    position: absolute;
+    top: 5vw,
+
+}
+.ler2{
+    position:absolute;
+    width: 30vw;
+    border-radius: 2vw;
+    top: 2vw;
+    left: 2vw;
+}
+.ler3{
+    position:absolute;
+    width: 40vw;
+    border-radius: 2vw;
+    top: 50vw;
+    left: 1vw;
+}
+.ler1{
+    position:absolute;
+    width: 40vw;
+    border-radius: 2vw;
+    top: 50vw;
+    left: 42vw;
+}
+.de{
+    color: rgb(203, 203, 203);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 700;
+    font-size: 3vw;#
+    left: 34vw;
+    position: absolute;
+    top: 44vw;
+
+
+}
+
+.ma{
+    color: rgb(203, 203, 203);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 700;
+    font-size: 3vw;
+    writing-mode: vertical-lr;
+    left: 29vw;
+    position: absolute;
+    top: 22vw;
+
+}
+
+

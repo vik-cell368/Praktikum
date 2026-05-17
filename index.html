@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEIN PRAKTIKUM</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <script>
+        var password = prompt("Bitte CODE eingeben:");
+        if (password !== "QWE2h8") { 
+            alert("Falsches Passwort!");
+            document.body.innerHTML = "<h1 style='color:white; font-family:sans-serif; padding:20px;'>Zugriff verweigert</h1>";
+            window.stop();
+        }
+        
+    </script>
+    <h1 class="main">MEIN PRAKTIKUM</h1>
+    <h2 class="quellen">QUELLEN</h2>
+        <a class="first" href="https://www.grundschule-bodenwerder.de/" target="_blank">https://www.grundschule-bodenwerder.de/</a>
+        <a class="second" href="https://churermodell.ch/index.php/konzept" target="_blank">https://churermodell.ch/index.php/konzept</a>
+        <a class="third" href="https://www.schulretter.com/blog/das-churer-modell-raumgestaltung-als-schlssel-zu-modernem-lernen" target="_blank">https://www.schulretter.com/blog/das-churer-modell-raumgestaltung-als-schlssel-zu-modernem-lernen</a>
+        <a class="last" href="https://de.wikipedia.org/wiki/M%C3%BCnchhausenschule_Bodenwerder" target="_blank">https://de.wikipedia.org/wiki/M%C3%BCnchhausenschule_Bodenwerder</a>
+
+    <h2 class="top">FOTOALBUM</h2>
+    <a href="museum.html"  class="museum">MUSEUM</a>
+    <a href="lehrn.html"  class="lernen">LEHRNMATERIALIEN</a>
+    <a href="museum.pdf.pdf"  class="buch">DAS ERINNERUNGSBUCH</a>
+    <h2 class="plan">MEIN PERSÖNLICHER STUNDENPLAN</h2>
+    <div class="scroll"></div>
+    <img class="stunde" src="stundenplan.jpg"  alt="">
+</body>
+</html>
+
