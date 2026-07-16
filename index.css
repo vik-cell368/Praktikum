@@ -1,155 +1,499 @@
-body{
-    background-color: rgb(23, 23, 23)
-}
-.main{
-    color: white;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight: 700;
-    font-size: 5vw;
-    
-
+/* Reset & Global Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-.quellen{
-    color: rgb(141, 141, 141);
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight: 700;
-    font-size: 3vw;
-
+html {
+    width: 100%;
+    overflow-x: hidden;
 }
 
-.top{
-    color: white;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight: 700;
-    font-size: 3vw;
-    position: absolute;
-    top:24vw
-
-}
-.first{
-    color: rgb(164, 120, 0);
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight: 700;
-    font-size: 1vw;
-    position: absolute;
-    top: 17vw;
-
+body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+    background-color: #050505;
+    color: #ffffff;
+    scroll-behavior: smooth;
+    transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.second{
-    color: rgb(164, 120, 0);
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight: 700;
-    font-size: 1vw;
-    position: absolute;
-    top: 18vw;
-
-
-}
-.third{
-    color: rgb(164, 120, 0);
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight: 700;
-    font-size: 1vw;
-    position: absolute;
-    top: 19vw;
-
-
-}
-
-.last{
-    color: rgb(164, 120, 0);
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight: 700;
-    font-size: 1vw;
-    position: absolute;
-    top: 20vw;
-}
-
-.museum{
-    text-decoration: none;
-    display: inline-flex;
-    text-align: center;
-    align-items: center;
-    justify-content: center;
-    position: absolute;
-    top:35vw;
-    height: 15vw;
-    width: 48vw;
-    color: rgb(39, 39, 39);
-    border: none;
-    margin: 1vw;
-    font-size: 3vw;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight: 700;
-    background-color: rgb(88, 70, 0);
-    border-radius: 1vw;
-}
-
-.lernen{
-    text-decoration: none;
-    display: inline-flex;
-    text-align: center;
-    align-items: center;
-    justify-content: center;
-    position: absolute;
-    top:35vw;
-    right: 0vw;
-    height: 15vw;
-    width: 48vw;
-    color: rgb(39, 39, 39);
-    border: none;
-    margin: 1vw;
-    font-size: 3vw;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight: 700;
-    background-color: rgb(41, 88, 0);
-    border-radius: 1vw;
-}
-
-.buch{
-    text-decoration: none;
-    display: inline-flex;
-    text-align: center;
-    align-items: center;
-    justify-content: center;
-    position: absolute;
-    top:51vw;
-    height: 15vw;
-    width: 96vw;
-    color: rgb(39, 39, 39);
-    border: none;
-    margin: 1vw;
-    font-size: 3vw;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight: 700;
-    background-color: rgb(88, 43, 0);
-    border-radius: 1vw;
-}
-
-.plan{
-    color: white;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight: 700;
-    font-size: 3vw;
-    position: absolute;
-    top:70vw;
-}
-.scroll{
+/* Background Canvas */
+#webgl-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100vw;
-    top: 0vw;
-    height: 120vw;
-    overflow-y: scroll;
-    border: 1px solid #ccc;
-    border: 0;
-    position: absolute;
-    z-index: -1;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: auto; /* enable webgl pointer events */
 }
-.stunde{
+
+/* Typography Customizations */
+h1, h2, h3, .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+/* Navigation / Header - Enhanced for Premium Readability and Contrast */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    pointer-events: none; /* Let clicks pass through if empty, but links must be clickable */
+    background: linear-gradient(to bottom, rgba(5, 5, 5, 0.8) 0%, rgba(5, 5, 5, 0) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: #ffffff;
+    pointer-events: auto;
+    transition: color 0.3s ease;
+}
+
+.logo:hover {
+    color: #007aff;
+}
+
+.nav {
+    display: flex;
+    gap: 2.5rem;
+    pointer-events: auto;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(0, 122, 255, 0.5);
+}
+
+/* Scroll Container & Sections */
+.scroll-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.scroll-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 8% 60px 8%; /* Safe top padding to completely prevent overlap with sticky header */
+    box-sizing: border-box;
+    pointer-events: none; /* Let canvas receive interactions outside text blocks */
+}
+
+/* Ensure text elements have pointer-events auto to be selectable */
+.content-wrapper {
+    max-width: 680px;
+    position: relative;
+    z-index: 3;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.align-center {
+    margin: 0 auto;
+    text-align: center;
+    align-items: center;
+}
+
+.align-left {
+    margin-right: auto;
+    text-align: left;
+    align-items: flex-start;
+}
+
+.align-right {
+    margin-left: auto;
+    text-align: left;
+    align-items: flex-start;
+}
+
+/* Category Tags */
+.category-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #007aff;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+    display: inline-block;
+    transition: color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Phase Titles & Subtitles */
+.hero-title {
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffffff 0%, #a2a2a2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.5;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    line-height: 1.15;
+    font-weight: 600;
+    margin-bottom: 1.8rem;
+    color: #ffffff;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    transition: color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.section-text {
+    font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+    line-height: 1.7;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 2.5rem;
+    transition: color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-max-width {
+    max-width: 580px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    margin-top: 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.mouse {
+    width: 24px;
+    height: 40px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    position: relative;
+}
+
+.wheel {
+    width: 4px;
+    height: 8px;
+    background-color: #007aff;
+    border-radius: 2px;
     position: absolute;
-    top: 80vw;
-    width: 80vw;
-    left: 1vw;
-    border-radius: 4vw;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scroll-wheel 1.5s infinite;
+}
+
+.scroll-text {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 500;
+}
+
+@keyframes scroll-wheel {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, 14px);
+    }
+}
+
+/* Grand Glow Button */
+.cta-button {
+    display: inline-block;
+    padding: 1.2rem 2.8rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, #007aff 0%, #0056b3 100%);
+    border-radius: 4px;
+    box-shadow: 0 0 20px rgba(0, 122, 255, 0.3),
+                0 0 40px rgba(0, 122, 255, 0.15);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    pointer-events: auto;
+}
+
+.cta-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px rgba(0, 122, 255, 0.6),
+                0 0 60px rgba(0, 122, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Stundenplan Integration */
+.stundenplan-container {
+    margin-top: 2rem;
+    max-width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stundenplan-img {
+    display: block;
+    width: 100%;
+    max-height: 42vh;
+    object-fit: contain;
+}
+
+/* Quellen Section Styles */
+.quellen-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    width: 100%;
+    max-width: 1000px;
+    margin-top: 2rem;
+}
+
+.quellen-card {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 2.2rem 2rem;
+    border-radius: 8px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quellen-card:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: #007aff;
+    transform: translateY(-5px);
+}
+
+.quellen-num {
+    font-size: 2.8rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: rgba(0, 122, 255, 0.25);
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+}
+
+.quellen-title {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    color: #ffffff;
+    transition: color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quellen-desc {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.5;
+    margin-bottom: 1.8rem;
+    font-weight: 300;
+    transition: color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quellen-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #007aff;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: auto;
+    transition: color 0.3s ease;
+}
+
+.quellen-link:hover {
+    color: #ffffff;
+}
+
+/* Footer Section */
+.footer {
+    width: 100%;
+    padding: 4rem 8%;
+    background-color: #020202;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+    position: relative;
+    z-index: 3;
+    pointer-events: auto;
+    transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.footer p {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+    transition: color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.footer a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer a:hover {
+    color: #007aff;
+}
+
+/* ==========================================================================
+   LIGHT / BRIGHT THEME REFINEMENTS
+   Ensures perfect contrast, no white text on light backgrounds, correct headers
+   ========================================================================== */
+body.light-theme {
+    background-color: #f7f9fc;
+    color: #1d1d1f;
+}
+
+/* Light Theme Header & Logo */
+body.light-theme .header {
+    background: linear-gradient(to bottom, rgba(247, 249, 252, 0.85) 0%, rgba(247, 249, 252, 0) 100%);
+}
+
+body.light-theme .logo {
+    color: #1d1d1f;
+}
+
+body.light-theme .nav-link {
+    color: rgba(29, 29, 31, 0.7);
+}
+
+body.light-theme .nav-link:hover {
+    color: #1d1d1f;
+}
+
+/* Light Theme Titles and Text Contrast (Phase 4, Stundenplan, Quellen) */
+body.light-theme .section-title {
+    color: #1d1d1f;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme .section-text {
+    color: #434345;
+}
+
+body.light-theme .category-tag {
+    color: #0056b3;
+}
+
+/* Light Theme Card adjustments for Stundenplan and Quellen */
+body.light-theme .stundenplan-container {
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .quellen-card {
+    background-color: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.02);
+}
+
+body.light-theme .quellen-card:hover {
+    background-color: #ffffff;
+    border-color: #007aff;
+    box-shadow: 0 10px 30px rgba(0, 122, 255, 0.1);
+}
+
+body.light-theme .quellen-title {
+    color: #1d1d1f;
+}
+
+body.light-theme .quellen-desc {
+    color: #515154;
+}
+
+body.light-theme .quellen-num {
+    color: rgba(0, 122, 255, 0.12);
+}
+
+body.light-theme .footer {
+    background-color: #f1f3f7;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme .footer p {
+    color: rgba(29, 29, 31, 0.5);
+}
+
+body.light-theme .footer a {
+    color: rgba(29, 29, 31, 0.7);
+}
+
+body.light-theme .footer a:hover {
+    color: #007aff;
+}
+
+/* Responsive Customizations */
+@media (max-width: 768px) {
+    .header {
+        padding: 1.2rem 2rem;
+    }
+    .logo {
+        font-size: 1.4rem;
+    }
+    .nav {
+        display: none; /* Hide top links on mobile or simplify */
+    }
+    .scroll-section {
+        padding: 100px 5% 40px 5%;
+    }
+    .quellen-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
 }

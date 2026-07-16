@@ -1,35 +1,147 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
-     <meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MEIN PRAKTIKUM</title>
+    <title>Zetta — Algorithmische Ästhetik & WebGL</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="index.css">
+    <!-- Three.js and GSAP libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 </head>
 <body>
+    <!-- Password check immediately at the start -->
     <script>
         var password = prompt("Bitte CODE eingeben:");
-        if (password !== "QWE2h8") { 
+        if (password !== "QWE2h8") {
             alert("Falsches Passwort!");
-            document.body.innerHTML = "<h1 style='color:white; font-family:sans-serif; padding:20px;'>Zugriff verweigert</h1>";
+            document.body.innerHTML = "<h1 style='color:white; font-family:sans-serif; padding:40px; text-align:center;'>Zugriff verweigert</h1>";
             window.stop();
         }
-        
     </script>
-    <h1 class="main">MEIN PRAKTIKUM</h1>
-    <h2 class="quellen">QUELLEN</h2>
-        <a class="first" href="https://www.grundschule-bodenwerder.de/" target="_blank">https://www.grundschule-bodenwerder.de/</a>
-        <a class="second" href="https://churermodell.ch/index.php/konzept" target="_blank">https://churermodell.ch/index.php/konzept</a>
-        <a class="third" href="https://www.schulretter.com/blog/das-churer-modell-raumgestaltung-als-schlssel-zu-modernem-lernen" target="_blank">https://www.schulretter.com/blog/das-churer-modell-raumgestaltung-als-schlssel-zu-modernem-lernen</a>
-        <a class="last" href="https://de.wikipedia.org/wiki/M%C3%BCnchhausenschule_Bodenwerder" target="_blank">https://de.wikipedia.org/wiki/M%C3%BCnchhausenschule_Bodenwerder</a>
 
-    <h2 class="top">FOTOALBUM</h2>
-    <a href="museum.html"  class="museum">MUSEUM</a>
-    <a href="lehrn.html"  class="lernen">LEHRNMATERIALIEN</a>
-    <a href="museum.pdf.pdf"  class="buch">DAS ERINNERUNGSBUCH</a>
-    <h2 class="plan">MEIN PERSÖNLICHER STUNDENPLAN</h2>
-    <div class="scroll"></div>
-    <img class="stunde" src="stundenplan.jpg"  alt="">
+    <!-- WebGL Background Canvas -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Premium Top Navigation (Zetta branding & original school portfolio links) -->
+    <header class="header">
+        <div class="logo">ZETTA</div>
+        <nav class="nav">
+            <a href="museum.html" class="nav-link">Museum</a>
+            <a href="lehrn.html" class="nav-link">Lernmaterialien</a>
+            <a href="museum.pdf.pdf" class="nav-link" target="_blank">Erinnerungsbuch</a>
+            <a href="#stundenplan-sec" class="nav-link">Stundenplan</a>
+        </nav>
+    </header>
+
+    <!-- Scroll Container -->
+    <main class="scroll-container">
+        <!-- Phase 1: Der Flur (The Hero-Screen) -->
+        <section class="scroll-section" id="section-hero">
+            <div class="content-wrapper align-center">
+                <span class="category-tag">PHASE 1 // DER FLUR</span>
+                <h1 class="hero-title">ZETTA</h1>
+                <p class="hero-subtitle">Algorithmische Ästhetik im virtuellen Raum.</p>
+                <div class="scroll-indicator">
+                    <span class="mouse">
+                        <span class="wheel"></span>
+                    </span>
+                    <span class="scroll-text">Scrollen um einzutreten</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 2: Der erste Raum (Die KI-Automation) -->
+        <section class="scroll-section" id="section-ai">
+            <div class="content-wrapper align-left">
+                <span class="category-tag">PHASE 2 // KI-AUTOMATION</span>
+                <h2 class="section-title">KI-Agenten:<br>Ihr Vertriebsteam, 24/7 im Einsatz.</h2>
+                <p class="section-text">
+                    Unsere intelligenten Agenten automatisieren Ihre Workflows, qualifizieren Leads und schließen Geschäfte – präzise, unermüdlich und perfekt auf Ihre Markenstimme abgestimmt. Schweben Sie über das neuronale Auge, um die Datenströme zu aktivieren.
+                </p>
+            </div>
+        </section>
+
+        <!-- Phase 3: Der zweite Raum (Das Webdesign-Crafting) -->
+        <section class="scroll-section" id="section-design">
+            <div class="content-wrapper align-right">
+                <span class="category-tag">PHASE 3 // HIGH-END WEBDESIGN</span>
+                <h2 class="section-title">Digitale Architektur:<br>Präzision bis ins Kerning.</h2>
+                <p class="section-text">
+                    High-End-Webdesign ist kein Zufall, sondern exakte Symmetrie und typografische Exzellenz. Ziehen und rotieren Sie das Modell, um die interaktive, responsive Anpassung des Layouts in Echtzeit zu erleben.
+                </p>
+            </div>
+        </section>
+
+        <!-- Phase 4: Das Büro (Das Finale & Kontakt) -->
+        <section class="scroll-section" id="section-office">
+            <div class="content-wrapper align-center">
+                <span class="category-tag">PHASE 4 // DAS BÜRO</span>
+                <h2 class="section-title text-center">Bereit für das nächste Level?</h2>
+                <p class="section-text text-center text-max-width">
+                    Fordern Sie Ihr maßgeschneidertes Konzept an und lassen Sie uns gemeinsam die Grenzen des Digitalen neu definieren.
+                </p>
+                <a href="mailto:concept@zetta.io" class="cta-button">Konzept anfordern</a>
+            </div>
+        </section>
+
+        <!-- Extra: Stundenplan Integration from original site -->
+        <section class="scroll-section" id="stundenplan-sec">
+            <div class="content-wrapper align-center">
+                <span class="category-tag">PORTFOLIO // INTEGRATION</span>
+                <h2 class="section-title text-center">Mein persönlicher Stundenplan</h2>
+                <div class="stundenplan-container">
+                    <img src="stundenplan.jpg" alt="Persönlicher Stundenplan" class="stundenplan-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Quellen Integration from original site -->
+        <section class="scroll-section" id="quellen-sec">
+            <div class="content-wrapper align-center">
+                <span class="category-tag">PORTFOLIO // QUELLEN</span>
+                <h2 class="section-title text-center">Inspirationsquellen & Referenzen</h2>
+                <div class="quellen-grid">
+                    <div class="quellen-card">
+                        <span class="quellen-num">01</span>
+                        <h3 class="quellen-title">Grundschule Bodenwerder</h3>
+                        <p class="quellen-desc">Die offizielle Homepage der Grundschule Bodenwerder.</p>
+                        <a href="https://www.grundschule-bodenwerder.de/" target="_blank" class="quellen-link">Website besuchen &rarr;</a>
+                    </div>
+                    <div class="quellen-card">
+                        <span class="quellen-num">02</span>
+                        <h3 class="quellen-title">Churer Modell</h3>
+                        <p class="quellen-desc">Konzept und pädagogische Ansätze zur flexiblen Raumgestaltung.</p>
+                        <a href="https://churermodell.ch/index.php/konzept" target="_blank" class="quellen-link">Website besuchen &rarr;</a>
+                    </div>
+                    <div class="quellen-card">
+                        <span class="quellen-num">03</span>
+                        <h3 class="quellen-title">Schulretter</h3>
+                        <p class="quellen-desc">Raumgestaltung als Schlüssel zu modernem, selbstbestimmtem Lernen.</p>
+                        <a href="https://www.schulretter.com/blog/das-churer-modell-raumgestaltung-als-schlssel-zu-modernem-lernen" target="_blank" class="quellen-link">Website besuchen &rarr;</a>
+                    </div>
+                    <div class="quellen-card">
+                        <span class="quellen-num">04</span>
+                        <h3 class="quellen-title">Münchhausenschule</h3>
+                        <p class="quellen-desc">Informationen zur Geschichte der Münchhausenschule Bodenwerder auf Wikipedia.</p>
+                        <a href="https://de.wikipedia.org/wiki/M%C3%BCnchhausenschule_Bodenwerder" target="_blank" class="quellen-link">Website besuchen &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Zetta. Alle Rechte vorbehalten. | <a href="museum.html">Museumsbesuch</a> | <a href="lehrn.html">Lernmaterialien</a></p>
+        </footer>
+    </main>
+
+    <!-- WebGL script logic will be linked or placed here -->
+    <script src="main.js"></script>
 </body>
 </html>
-
